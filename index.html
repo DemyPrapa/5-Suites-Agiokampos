@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>5 Suites Αγιόκαμπος</title>
-  <meta name="claude:search" content="Ιστοσελίδα για πέντε ενοικιαζόμενες σουίτες δίπλα στη θάλασσα. Ο επισκέπτης βλέπει το κτήριο, διαλέγει σουίτα από το 1 έως το 5 και ξεφυλλίζει τις φωτογραφίες της με λεζάντες και μεγέθυνση. Περιλαμβάνει παροχές με εικονίδια, οδηγό περιοχής και επικοινωνία. Λιτό στυλ σε βαθύ μπλε του Αιγαίου, λευκό και γαλάζιο.">
-  <meta name="description" content="Πέντε ανεξάρτητες σουίτες στον Αγιόκαμπο Λάρισας, δίπλα στη θάλασσα και στους πρόποδες του Κισσάβου.">
+  <meta name="description" data-text-content="metaDescription" content="Πέντε ανεξάρτητες σουίτες στον Αγιόκαμπο Λάρισας, δίπλα στη θάλασσα και στους πρόποδες του Κισσάβου.">
 
   <link rel="icon" href="img/icon.png">
 
@@ -1168,6 +1167,55 @@ button { font: inherit; color: inherit; }
 }
 
 
+/* ---------- Αλλαγή γλώσσας ---------- */
+
+.lang-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-radius: 40px;
+  opacity: .9;
+}
+.lang-switch button {
+  min-width: 38px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 30px;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+}
+.lang-switch button.is-active {
+  color: var(--sea-dark);
+  background: #fff;
+}
+.site-nav.is-solid .lang-switch button.is-active {
+  color: var(--on-dark);
+  background: var(--sea);
+}
+
+
+/* ---------- Κουμπιά κράτησης ---------- */
+
+.contact__book {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+/* Αν δεν έχει οριστεί BOOKING_URL, τα κουμπιά κράτησης κρύβονται */
+.no-booking .js-book,
+.no-booking .js-book-block {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .site-nav__inner { gap: 12px; }
+}
+
+
 /* ---------- Λιγότερη κίνηση, αν το ζητά ο χρήστης ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1194,12 +1242,17 @@ button { font: inherit; color: inherit; }
         <span class="logo" data-logo></span>
       </a>
       <nav class="site-nav__links">
-        <a href="#building">Το κτήριο</a>
-        <a href="#suite-1">Σουίτες</a>
-        <a href="#agiokampos">Αγιόκαμπος</a>
-        <a href="#contact">Επικοινωνία</a>
+        <a href="#building"   data-text="navBuilding">Το κτήριο</a>
+        <a href="#suite-1"    data-text="navSuites">Σουίτες</a>
+        <a href="#agiokampos" data-text="navArea">Αγιόκαμπος</a>
+        <a href="#contact"    data-text="navContact">Επικοινωνία</a>
       </nav>
-      <a class="site-nav__cta" href="tel:+306934750590">Κράτηση</a>
+      <!-- Αλλαγή γλώσσας -->
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang="el">ΕΛ</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a class="site-nav__cta js-book" href="#" target="_blank" rel="noopener" data-text="book">Κράτηση</a>
     </div>
   </header>
 
@@ -1222,8 +1275,7 @@ button { font: inherit; color: inherit; }
     </div>
 
     <!-- Το σπίτι (η φωτογραφία με διάφανο ουρανό) -->
-    <img class="hero__house" id="heroHouse" src="img/hero-fg.webp"
-         alt="Το κτήριο των 5 Suites με τον κήπο" fetchpriority="high">
+    <img class="hero__house" id="heroHouse" src="img/hero-fg.webp" alt="5 Suites" fetchpriority="high">
 
     <div class="hero__shade"></div>
 
@@ -1231,13 +1283,13 @@ button { font: inherit; color: inherit; }
       <div class="container hero__row">
         <h1>
           <span class="logo" data-logo></span>
-          <span class="visually-hidden">Αγιόκαμπος</span>
+          <span class="visually-hidden">Agiokampos</span>
         </h1>
         <div>
-          <p>Πέντε ανεξάρτητες σουίτες στον Αγιόκαμπο Λάρισας, εκεί που ο Κίσσαβος συναντά το Αιγαίο.</p>
+          <p data-text="heroText">Πέντε ανεξάρτητες σουίτες στον Αγιόκαμπο Λάρισας, εκεί που ο Κίσσαβος συναντά το Αιγαίο.</p>
           <div class="hero__buttons">
-            <a class="btn btn--light" href="#building">Δείτε τις σουίτες</a>
-            <a class="btn btn--outline" href="tel:+306934750590">Κράτηση</a>
+            <a class="btn btn--light" href="#building" data-text="heroSuites">Δείτε τις σουίτες</a>
+            <a class="btn btn--outline js-book" href="#" target="_blank" rel="noopener" data-text="book">Κράτηση</a>
           </div>
         </div>
       </div>
@@ -1249,13 +1301,10 @@ button { font: inherit; color: inherit; }
   <section id="building" class="building">
     <div class="container building__grid">
       <div class="reveal">
-        <h2>Ένα σπίτι,<br>πέντε κλειδιά.</h2>
-        <p class="building__lead">
-          Πέντε μπαλκόνια στην πρόσοψη, πέντε διαφορετικές σουίτες, η καθεμία
-          με τον αριθμό της πόρτας της. Πατήστε ένα νούμερο για να μπείτε μέσα.
-        </p>
+        <h2 data-html="buildingTitle">Ένα σπίτι,<br>πέντε κλειδιά.</h2>
+        <p class="building__lead" data-text="buildingText"></p>
         <div class="building__keys" id="suiteKeys"></div>
-        <p class="building__hint" id="suiteHint">Επιλέξτε σουίτα</p>
+        <p class="building__hint" id="suiteHint"></p>
       </div>
 
       <div class="reveal">
@@ -1268,35 +1317,35 @@ button { font: inherit; color: inherit; }
   </section>
 
 
-  <!-- ===================== Σουίτες (γεμίζουν από το js/main.js) ===================== -->
+  <!-- ===================== Σουίτες (γεμίζουν από τη JavaScript) ===================== -->
   <div id="suites"></div>
 
   <!-- Μπάρα που εμφανίζεται κάτω όσο βλέπουμε τις σουίτες -->
-  <nav class="suite-bar" id="suiteBar" aria-label="Σουίτες"></nav>
+  <nav class="suite-bar" id="suiteBar" aria-label="Suites"></nav>
 
 
   <!-- ===================== Προβολή φωτογραφίας σε πλήρη οθόνη ===================== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή φωτογραφίας">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <div class="lightbox__top">
       <b id="lightboxTitle"></b>
       <span id="lightboxCount"></span>
-      <button id="lightboxZoom" aria-label="Μεγέθυνση">+</button>
-      <button id="lightboxClose" aria-label="Κλείσιμο">&times;</button>
+      <button id="lightboxZoom">+</button>
+      <button id="lightboxClose">&times;</button>
     </div>
     <div class="lightbox__view" id="lightboxView">
       <img id="lightboxImage" alt="">
-      <button class="lightbox__arrow lightbox__arrow--prev" id="lightboxPrev" aria-label="Προηγούμενη">&larr;</button>
-      <button class="lightbox__arrow lightbox__arrow--next" id="lightboxNext" aria-label="Επόμενη">&rarr;</button>
+      <button class="lightbox__arrow lightbox__arrow--prev" id="lightboxPrev">&larr;</button>
+      <button class="lightbox__arrow lightbox__arrow--next" id="lightboxNext">&rarr;</button>
     </div>
-    <p class="lightbox__help">Διπλό πάτημα ή «+» για μεγέθυνση · σύρετε για την επόμενη</p>
+    <p class="lightbox__help" data-text="lightboxHelp"></p>
   </div>
 
 
   <!-- ===================== Παροχές ===================== -->
   <section id="amenities" class="amenities">
     <div class="container">
-      <h2 class="reveal">Σε κάθε σουίτα</h2>
-      <p class="amenities__sub reveal">Όλα όσα χρειάζεστε, χωρίς να φέρετε τίποτα μαζί σας.</p>
+      <h2 class="reveal" data-text="amenitiesTitle"></h2>
+      <p class="amenities__sub reveal" data-text="amenitiesText"></p>
       <div class="amenities__grid" id="amenitiesGrid"></div>
     </div>
   </section>
@@ -1306,34 +1355,30 @@ button { font: inherit; color: inherit; }
   <section id="agiokampos" class="area">
     <div class="container">
       <div class="area__intro reveal">
-        <h2>Αγιόκαμπος</h2>
-        <p>
-          Ήσυχο παραθαλάσσιο χωριό του Δήμου Αγιάς. Πίσω του ο Κίσσαβος, μπροστά του
-          μια αμμουδιά χιλιομέτρων. Εδώ βρισκόταν η αρχαία Μελίβοια του Ομήρου.
-        </p>
+        <h2 data-text="areaTitle"></h2>
+        <p data-text="areaText"></p>
       </div>
 
       <div class="area__figures reveal">
-        <div><b>10,5 χλμ</b><span>παραλία μαζί με Βελίκα και Σωτηρίτσα</span></div>
-        <div><b>~50 χλμ</b><span>από τη Λάρισα</span></div>
-        <div><b>1 μέρα</b><span>για βουνό και θάλασσα</span></div>
+        <div><b data-text="fig1"></b><span data-text="fig1Text"></span></div>
+        <div><b data-text="fig2"></b><span data-text="fig2Text"></span></div>
+        <div><b data-text="fig3"></b><span data-text="fig3Text"></span></div>
       </div>
 
       <figure class="area__photo reveal">
-        <img id="areaPhoto" src="img/s1-02.jpg" loading="lazy"
-             alt="Ανατολή πάνω από το Αιγαίο από τη βεράντα της σουίτας 1">
-        <figcaption>Η ανατολή από τη βεράντα της σουίτας 1</figcaption>
+        <img id="areaPhoto" src="img/s1-02.jpg" loading="lazy" alt="">
+        <figcaption data-text="areaPhoto"></figcaption>
       </figure>
 
-      <h3 class="reveal">Γιατί εδώ</h3>
+      <h3 class="reveal" data-text="whyHere"></h3>
       <div class="area__reasons" id="reasons"></div>
 
-      <h3 class="reveal">Εξερευνήστε</h3>
+      <h3 class="reveal" data-text="explore"></h3>
       <div class="area__tabs" id="placeTabs" role="tablist"></div>
       <div class="area__cards" id="placeCards" tabindex="0" aria-live="polite"></div>
       <div class="area__cards-nav">
-        <button id="placesPrev" aria-label="Προηγούμενα">&larr;</button>
-        <button id="placesNext" aria-label="Επόμενα">&rarr;</button>
+        <button id="placesPrev" aria-label="&larr;">&larr;</button>
+        <button id="placesNext" aria-label="&rarr;">&rarr;</button>
       </div>
     </div>
   </section>
@@ -1343,22 +1388,25 @@ button { font: inherit; color: inherit; }
   <section id="contact" class="contact">
     <div class="container">
       <div class="contact__grid">
-        <h2 class="reveal">Κρατήσεις<br>απευθείας από<br><em>εμάς.</em></h2>
+        <h2 class="reveal" data-html="contactTitle"></h2>
 
         <dl class="reveal">
-          <div>
-            <dt>Τηλέφωνο κρατήσεων</dt>
-            <dd><a href="tel:+306934750590">693 475 0590</a></dd>
+          <div class="js-book-block">
+            <a class="btn btn--light contact__book js-book" href="#" target="_blank" rel="noopener" data-text="bookOnline">Κράτηση online</a>
           </div>
           <div>
-            <dt>Email</dt>
+            <dt data-text="phoneLabel"></dt>
+            <dd><a href="tel:+306934750590" data-text="phone">693 475 0590</a></dd>
+          </div>
+          <div>
+            <dt data-text="emailLabel"></dt>
             <dd><a href="mailto:5suites.sgiokampos@gmail.com">5suites.sgiokampos@gmail.com</a></dd>
           </div>
           <div>
-            <dt>Διεύθυνση</dt>
+            <dt data-text="addressLabel"></dt>
             <dd>
-              Επαρχιακή οδός Λάρισας–Αγιοκάμπου, Αγιόκαμπος Λάρισας ·
-              <a href="https://maps.google.com/?q=Agiokampos+Larisa">Χάρτης</a>
+              <span data-text="address"></span> ·
+              <a href="https://maps.google.com/?q=Agiokampos+Larisa" data-text="map"></a>
             </dd>
           </div>
           <div class="contact__social">
@@ -1370,130 +1418,185 @@ button { font: inherit; color: inherit; }
 
       <footer class="contact__footer">
         <span class="contact__brand">
-          <img src="img/logo.jpg" alt="Λογότυπο 5 Suites" width="44" height="44">
-          5 Suites Αγιόκαμπος
+          <img src="img/logo.jpg" alt="5 Suites" width="44" height="44">
+          <span data-text="brand"></span>
         </span>
-        <span>ΑΜΑ 00003806231 · 00003806252</span>
+        <span><span data-text="license">ΑΜΑ</span> 00003806231 · 00003806252</span>
       </footer>
     </div>
   </section>
 
 
-<script>
+  <script>
 /* =========================================================
-   Δεδομένα της σελίδας
+   ΡΥΘΜΙΣΕΙΣ — αλλάξτε μόνο αυτό το σημείο
    ---------------------------------------------------------
-   Εδώ αλλάζετε κείμενα, φωτογραφίες και λίστες,
-   χωρίς να χρειάζεται να πειράξετε το main.js.
+   BOOKING_URL: βάλτε εδώ τη διεύθυνση της σελίδας σας στο
+   Booking ή στο Airbnb (ανάμεσα στα εισαγωγικά).
+   Π.χ. "https://www.booking.com/hotel/gr/....html"
+   Αν μείνει κενό (""), τα κουμπιά «Κράτηση» δεν εμφανίζονται.
+   ========================================================= */
+
+const BOOKING_URL = "https://www.airbnb.gr/rooms/1678319624907203380?source_impression_id=p3_1797689629_P333AIuVqDJLCzFZ";
+
+const PHONE = "+306934750590";
+
+
+/* =========================================================
+   Δεδομένα της σελίδας (ελληνικά & αγγλικά)
    ========================================================= */
 
 
-/* ---------- Σουίτες ----------
-   Κάθε φωτογραφία: { file, title, width, height }
-   Οι διαστάσεις χρειάζονται για να ξέρουμε αν είναι κάθετη. */
+/* ---------- Σουίτες ---------- */
 
 const SUITES = [
   {
     number: 1,
-    description: "Σκεπαστή βεράντα με πέργκολα, απέναντι από την ανατολή του ήλιου πάνω από το Αιγαίο.",
+    description: {
+      el: "Σκεπαστή βεράντα με πέργκολα, απέναντι από την ανατολή του ήλιου πάνω από το Αιγαίο.",
+      en: "A covered veranda with a pergola, facing the sunrise over the Aegean.",
+    },
     photos: [
-      { file: "s1-04.jpg", title: "Η είσοδος",                         width: 720,  height: 1600 },
-      { file: "s1-03.jpg", title: "Λεπτομέρειες",                      width: 721,  height: 1600 },
-      { file: "s1-02.jpg", title: "Η βεράντα την ώρα της ανατολής",    width: 1528, height: 688 },
-      { file: "s1-05.jpg", title: "Θέα στον κήπο και τη θάλασσα",      width: 1600, height: 721 },
+      { file: "s1-04.jpg", title: "Η είσοδος",                      width: 720,  height: 1600 },
+      { file: "s1-03.jpg", title: "Λεπτομέρειες",                   width: 721,  height: 1600 },
+      { file: "s1-02.jpg", title: "Η βεράντα την ώρα της ανατολής", width: 1528, height: 688 },
+      { file: "s1-05.jpg", title: "Θέα στον κήπο και τη θάλασσα",   width: 1600, height: 721 },
     ],
   },
   {
     number: 2,
-    description: "Υπνοδωμάτιο, σαλόνι με κουζίνα, ανανεωμένο μπάνιο και σκεπαστή βεράντα με θέα στον κήπο και τη θάλασσα.",
+    description: {
+      el: "Υπνοδωμάτιο, σαλόνι με κουζίνα, ανανεωμένο μπάνιο και σκεπαστή βεράντα με θέα στον κήπο και τη θάλασσα.",
+      en: "Bedroom, living room with kitchen, a renovated bathroom and a covered veranda overlooking the garden and the sea.",
+    },
     photos: [
-      { file: "s2-07.jpg", title: "Η είσοδος",                          width: 720,  height: 1600 },
-      { file: "s2-04.jpg", title: "Σαλόνι με κουζίνα",                  width: 1600, height: 720 },
-      { file: "s2-02.jpg", title: "Υπνοδωμάτιο",                        width: 1600, height: 720 },
-      { file: "s2-03.jpg", title: "Από το υπνοδωμάτιο προς το σαλόνι",  width: 1600, height: 720 },
-      { file: "s2-08.jpg", title: "Μπάνιο",                             width: 810,  height: 1080 },
-      { file: "s2-05.jpg", title: "Η βεράντα",                          width: 1600, height: 720 },
-      { file: "s2-06.jpg", title: "Θέα στον κήπο και τη θάλασσα",       width: 1600, height: 720 },
+      { file: "s2-07.jpg", title: "Η είσοδος",                         width: 720,  height: 1600 },
+      { file: "s2-04.jpg", title: "Σαλόνι με κουζίνα",                 width: 1600, height: 720 },
+      { file: "s2-02.jpg", title: "Υπνοδωμάτιο",                       width: 1600, height: 720 },
+      { file: "s2-03.jpg", title: "Από το υπνοδωμάτιο προς το σαλόνι", width: 1600, height: 720 },
+      { file: "s2-08.jpg", title: "Μπάνιο",                            width: 810,  height: 1080 },
+      { file: "s2-05.jpg", title: "Η βεράντα",                         width: 1600, height: 720 },
+      { file: "s2-06.jpg", title: "Θέα στον κήπο και τη θάλασσα",      width: 1600, height: 720 },
     ],
   },
   {
     number: 3,
-    description: "Σαλόνι με πλήρη κουζίνα, υπνοδωμάτιο, μπάνιο με ντους και βεράντα πάνω από τον κήπο.",
+    description: {
+      el: "Σαλόνι με πλήρη κουζίνα, υπνοδωμάτιο, μπάνιο με ντους και βεράντα πάνω από τον κήπο.",
+      en: "Living room with a full kitchen, bedroom, bathroom with shower and a veranda above the garden.",
+    },
     photos: [
-      { file: "s3-07.jpg", title: "Η είσοδος",                 width: 720,  height: 1600 },
-      { file: "s3-04.jpg", title: "Σαλόνι με κουζίνα",         width: 1600, height: 720 },
-      { file: "s3-05.jpg", title: "Κουζίνα",                   width: 1600, height: 720 },
-      { file: "s3-10.jpg", title: "Καλωσόρισμα στο τραπέζι",   width: 1600, height: 720 },
-      { file: "s3-09.jpg", title: "Γωνιά του καφέ",            width: 1600, height: 720 },
-      { file: "s3-11.jpg", title: "Υπνοδωμάτιο",               width: 1600, height: 721 },
-      { file: "s3-03.jpg", title: "Υπνοδωμάτιο",               width: 1600, height: 720 },
-      { file: "s3-01.jpg", title: "Μπάνιο",                    width: 810,  height: 1080 },
-      { file: "s3-06.jpg", title: "Η βεράντα",                 width: 1600, height: 720 },
-      { file: "s3-08.jpg", title: "Σκεπαστή θέση στάθμευσης",  width: 1600, height: 720 },
+      { file: "s3-07.jpg", title: "Η είσοδος",                width: 720,  height: 1600 },
+      { file: "s3-04.jpg", title: "Σαλόνι με κουζίνα",        width: 1600, height: 720 },
+      { file: "s3-05.jpg", title: "Κουζίνα",                  width: 1600, height: 720 },
+      { file: "s3-10.jpg", title: "Καλωσόρισμα στο τραπέζι",  width: 1600, height: 720 },
+      { file: "s3-09.jpg", title: "Γωνιά του καφέ",           width: 1600, height: 720 },
+      { file: "s3-11.jpg", title: "Υπνοδωμάτιο",              width: 1600, height: 721 },
+      { file: "s3-03.jpg", title: "Υπνοδωμάτιο",              width: 1600, height: 720 },
+      { file: "s3-01.jpg", title: "Μπάνιο",                   width: 810,  height: 1080 },
+      { file: "s3-06.jpg", title: "Η βεράντα",                width: 1600, height: 720 },
+      { file: "s3-08.jpg", title: "Σκεπαστή θέση στάθμευσης", width: 1600, height: 720 },
     ],
   },
   {
     number: 4,
-    description: "Στον όροφο, με βεράντα κάτω από πέργκολα: από τη μια μεριά το βουνό, από την άλλη η θάλασσα.",
+    description: {
+      el: "Στον όροφο, με βεράντα κάτω από πέργκολα: από τη μια μεριά το βουνό, από την άλλη η θάλασσα.",
+      en: "On the upper floor, with a veranda under a pergola: the mountain on one side, the sea on the other.",
+    },
     photos: [
-      { file: "s4-03.jpg", title: "Η είσοδος",                       width: 720,  height: 1600 },
-      { file: "s4-07.jpg", title: "Σαλόνι με κουζίνα",               width: 1600, height: 720 },
-      { file: "s4-08.jpg", title: "Κουζίνα και τραπεζαρία",          width: 1600, height: 720 },
-      { file: "s4-01.jpg", title: "Υπνοδωμάτιο",                     width: 1600, height: 720 },
-      { file: "s4-05.jpg", title: "Υπνοδωμάτιο",                     width: 1600, height: 720 },
-      { file: "s4-06.jpg", title: "Μπάνιο",                          width: 720,  height: 1600 },
-      { file: "s4-04.jpg", title: "Η βεράντα με θέα στο βουνό",      width: 1600, height: 720 },
-      { file: "s4-09.jpg", title: "Η βεράντα με θέα στη θάλασσα",    width: 1600, height: 720 },
-      { file: "s4-10.jpg", title: "Θέα στον κήπο και την παραλία",   width: 1600, height: 720 },
+      { file: "s4-03.jpg", title: "Η είσοδος",                     width: 720,  height: 1600 },
+      { file: "s4-07.jpg", title: "Σαλόνι με κουζίνα",             width: 1600, height: 720 },
+      { file: "s4-08.jpg", title: "Κουζίνα και τραπεζαρία",        width: 1600, height: 720 },
+      { file: "s4-01.jpg", title: "Υπνοδωμάτιο",                   width: 1600, height: 720 },
+      { file: "s4-05.jpg", title: "Υπνοδωμάτιο",                   width: 1600, height: 720 },
+      { file: "s4-06.jpg", title: "Μπάνιο",                        width: 720,  height: 1600 },
+      { file: "s4-04.jpg", title: "Η βεράντα με θέα στο βουνό",    width: 1600, height: 720 },
+      { file: "s4-09.jpg", title: "Η βεράντα με θέα στη θάλασσα",  width: 1600, height: 720 },
+      { file: "s4-10.jpg", title: "Θέα στον κήπο και την παραλία", width: 1600, height: 720 },
     ],
   },
   {
     number: 5,
-    description: "Στον όροφο, με βεράντα πάνω από τα κεραμίδια και ανοιχτή θέα στην παραλία.",
+    description: {
+      el: "Στον όροφο, με βεράντα πάνω από τα κεραμίδια και ανοιχτή θέα στην παραλία.",
+      en: "On the upper floor, with a veranda above the rooftops and an open view of the beach.",
+    },
     photos: [
-      { file: "s5-08.jpg", title: "Η είσοδος",                 width: 720,  height: 1600 },
-      { file: "s5-01.jpg", title: "Σαλόνι με κουζίνα",         width: 1600, height: 720 },
-      { file: "s5-04.jpg", title: "Κουζίνα και τραπεζαρία",    width: 1600, height: 720 },
-      { file: "s5-09.jpg", title: "Καλωσόρισμα στο τραπέζι",   width: 1600, height: 720 },
-      { file: "s5-10.jpg", title: "Γωνιά του καφέ",            width: 1600, height: 720 },
-      { file: "s5-11.jpg", title: "Υπνοδωμάτιο",               width: 1600, height: 721 },
-      { file: "s5-12.jpg", title: "Υπνοδωμάτιο",               width: 721,  height: 1600 },
-      { file: "s5-03.jpg", title: "Υπνοδωμάτιο",               width: 1600, height: 720 },
-      { file: "s5-02.jpg", title: "Μπάνιο",                    width: 720,  height: 1600 },
-      { file: "s5-05.jpg", title: "Η βεράντα",                 width: 1600, height: 720 },
-      { file: "s5-07.jpg", title: "Θέα στη θάλασσα",           width: 1600, height: 720 },
-      { file: "s5-06.jpg", title: "Θέα στον κήπο",             width: 1600, height: 720 },
+      { file: "s5-08.jpg", title: "Η είσοδος",               width: 720,  height: 1600 },
+      { file: "s5-01.jpg", title: "Σαλόνι με κουζίνα",       width: 1600, height: 720 },
+      { file: "s5-04.jpg", title: "Κουζίνα και τραπεζαρία",  width: 1600, height: 720 },
+      { file: "s5-09.jpg", title: "Καλωσόρισμα στο τραπέζι", width: 1600, height: 720 },
+      { file: "s5-10.jpg", title: "Γωνιά του καφέ",          width: 1600, height: 720 },
+      { file: "s5-11.jpg", title: "Υπνοδωμάτιο",             width: 1600, height: 721 },
+      { file: "s5-12.jpg", title: "Υπνοδωμάτιο",             width: 721,  height: 1600 },
+      { file: "s5-03.jpg", title: "Υπνοδωμάτιο",             width: 1600, height: 720 },
+      { file: "s5-02.jpg", title: "Μπάνιο",                  width: 720,  height: 1600 },
+      { file: "s5-05.jpg", title: "Η βεράντα",               width: 1600, height: 720 },
+      { file: "s5-07.jpg", title: "Θέα στη θάλασσα",         width: 1600, height: 720 },
+      { file: "s5-06.jpg", title: "Θέα στον κήπο",           width: 1600, height: 720 },
     ],
   },
 ];
 
 
-/* ---------- Πού βρίσκεται κάθε σουίτα στο σχέδιο του κτηρίου ----------
-   x, y = θέση του νούμερου σε ποσοστό (%) του σχεδίου */
+/* ---------- Αγγλικοί τίτλοι φωτογραφιών ---------- */
+
+const PHOTO_TITLES_EN = {
+  "Η είσοδος":                         "The entrance",
+  "Λεπτομέρειες":                      "Details",
+  "Η βεράντα την ώρα της ανατολής":    "The veranda at sunrise",
+  "Θέα στον κήπο και τη θάλασσα":      "View of the garden and the sea",
+  "Σαλόνι με κουζίνα":                 "Living room with kitchen",
+  "Υπνοδωμάτιο":                       "Bedroom",
+  "Από το υπνοδωμάτιο προς το σαλόνι": "From the bedroom to the living room",
+  "Μπάνιο":                            "Bathroom",
+  "Η βεράντα":                         "The veranda",
+  "Κουζίνα":                           "Kitchen",
+  "Καλωσόρισμα στο τραπέζι":           "Welcome treats on the table",
+  "Γωνιά του καφέ":                    "Coffee corner",
+  "Σκεπαστή θέση στάθμευσης":          "Covered parking space",
+  "Κουζίνα και τραπεζαρία":            "Kitchen and dining area",
+  "Η βεράντα με θέα στο βουνό":        "The veranda with a mountain view",
+  "Η βεράντα με θέα στη θάλασσα":      "The veranda with a sea view",
+  "Θέα στον κήπο και την παραλία":     "View of the garden and the beach",
+  "Θέα στη θάλασσα":                   "Sea view",
+  "Θέα στον κήπο":                     "Garden view",
+};
+
+
+/* ---------- Πού βρίσκεται κάθε σουίτα στο σχέδιο ---------- */
 
 const SUITE_POSITIONS = [
-  { number: 1, x: 30.4, y: 75.7, where: "Αριστερά, στο χαμηλό επίπεδο" },
-  { number: 2, x: 49.8, y: 79.0, where: "Στη μέση, το μπαλκόνι που προεξέχει" },
-  { number: 3, x: 71.7, y: 77.3, where: "Δεξιά, στο χαμηλό επίπεδο" },
-  { number: 4, x: 66.7, y: 46.5, where: "Πάνω δεξιά, με πέργκολα" },
-  { number: 5, x: 30.1, y: 46.5, where: "Πάνω αριστερά, με πέργκολα" },
+  { number: 1, x: 30.4, y: 75.7, where: { el: "Αριστερά, στο χαμηλό επίπεδο",        en: "Left, on the lower level" } },
+  { number: 2, x: 49.8, y: 79.0, where: { el: "Στη μέση, το μπαλκόνι που προεξέχει", en: "In the middle, the projecting balcony" } },
+  { number: 3, x: 71.7, y: 77.3, where: { el: "Δεξιά, στο χαμηλό επίπεδο",           en: "Right, on the lower level" } },
+  { number: 4, x: 66.7, y: 46.5, where: { el: "Πάνω δεξιά, με πέργκολα",             en: "Upper right, with a pergola" } },
+  { number: 5, x: 30.1, y: 46.5, where: { el: "Πάνω αριστερά, με πέργκολα",          en: "Upper left, with a pergola" } },
 ];
 
 
-/* ---------- Κατηγορίες χώρων (για τα κουμπιά κάθε σουίτας) ----------
-   Με αυτή τη σειρά εμφανίζονται τα κουμπιά. */
+/* ---------- Κατηγορίες χώρων ---------- */
 
-const ROOM_ORDER = ["Είσοδος", "Σαλόνι & κουζίνα", "Υπνοδωμάτιο", "Μπάνιο", "Βεράντα", "Θέα", "Στάθμευση"];
+const ROOMS = [
+  { el: "Είσοδος",          en: "Entrance" },
+  { el: "Σαλόνι & κουζίνα", en: "Living & kitchen" },
+  { el: "Υπνοδωμάτιο",      en: "Bedroom" },
+  { el: "Μπάνιο",           en: "Bathroom" },
+  { el: "Βεράντα",          en: "Veranda" },
+  { el: "Θέα",              en: "View" },
+  { el: "Στάθμευση",        en: "Parking" },
+];
 
-/** Βρίσκει σε ποια κατηγορία χώρου ανήκει μια φωτογραφία, από τον τίτλο της. */
+/** Σε ποια κατηγορία ανήκει μια φωτογραφία (επιστρέφει το ελληνικό όνομα). */
 function roomOf(title) {
   const t = title.toLowerCase();
-  if (t.includes("είσοδος"))                       return "Είσοδος";
-  if (t.includes("υπνοδωμάτιο"))                   return "Υπνοδωμάτιο";
+  if (t.includes("είσοδος"))                          return "Είσοδος";
+  if (t.includes("υπνοδωμάτιο"))                      return "Υπνοδωμάτιο";
   if (/σαλόνι|κουζίνα|τραπέζι|καφέ|λεπτομέρ/.test(t)) return "Σαλόνι & κουζίνα";
-  if (t.includes("μπάνιο"))                        return "Μπάνιο";
-  if (t.includes("βεράντα"))                       return "Βεράντα";
-  if (t.includes("στάθμευσ"))                      return "Στάθμευση";
+  if (t.includes("μπάνιο"))                           return "Μπάνιο";
+  if (t.includes("βεράντα"))                          return "Βεράντα";
+  if (t.includes("στάθμευσ"))                         return "Στάθμευση";
   return "Θέα";
 }
 
@@ -1501,71 +1604,181 @@ function roomOf(title) {
 /* ---------- Παροχές ---------- */
 
 const AMENITIES = [
-  { icon: "kitchen", label: "Κουζίνα με φούρνο" },
-  { icon: "bed",     label: "Διπλό κρεβάτι" },
-  { icon: "sofa",    label: "Καναπές-κρεβάτι" },
-  { icon: "shower",  label: "Μπάνιο με ντους" },
-  { icon: "balcony", label: "Βεράντα με θέα" },
-  { icon: "ac",      label: "Κλιματισμός" },
-  { icon: "coffee",  label: "Μηχανή espresso" },
-  { icon: "wifi",    label: "Δωρεάν Wi-Fi" },
-  { icon: "car",     label: "Δωρεάν πάρκινγκ" },
-  { icon: "washer",  label: "Πλυντήριο ρούχων" },
-  { icon: "paw",     label: "Κατοικίδια ευπρόσδεκτα" },
-  { icon: "tree",    label: "Μεγάλος κήπος" },
+  { icon: "kitchen", el: "Κουζίνα με φούρνο",      en: "Kitchen with oven" },
+  { icon: "bed",     el: "Διπλό κρεβάτι",          en: "Double bed" },
+  { icon: "sofa",    el: "Καναπές-κρεβάτι",        en: "Sofa bed" },
+  { icon: "shower",  el: "Μπάνιο με ντους",        en: "Bathroom with shower" },
+  { icon: "balcony", el: "Βεράντα με θέα",         en: "Veranda with a view" },
+  { icon: "ac",      el: "Κλιματισμός",            en: "Air conditioning" },
+  { icon: "coffee",  el: "Μηχανή espresso",        en: "Espresso machine" },
+  { icon: "wifi",    el: "Δωρεάν Wi-Fi",           en: "Free Wi-Fi" },
+  { icon: "car",     el: "Δωρεάν πάρκινγκ",        en: "Free parking" },
+  { icon: "washer",  el: "Πλυντήριο ρούχων",       en: "Washing machine" },
+  { icon: "paw",     el: "Κατοικίδια ευπρόσδεκτα", en: "Pets welcome" },
+  { icon: "tree",    el: "Μεγάλος κήπος",          en: "Large garden" },
 ];
 
 
 /* ---------- Γιατί να μείνετε εδώ ---------- */
 
 const REASONS = [
-  { icon: "sea",    title: "Θάλασσα δίπλα",          text: "Άμμος, βότσαλο, καθαρά νερά" },
-  { icon: "sun",    title: "Ανατολή στο νερό",       text: "Ο ήλιος βγαίνει από τη θάλασσα" },
-  { icon: "mount",  title: "Βουνό και θάλασσα",      text: "Κίσσαβος το πρωί, κύμα το απόγευμα" },
-  { icon: "family", title: "Ήσυχα για οικογένειες",  text: "Ρηχά νερά, χωρίς φασαρία" },
-  { icon: "column", title: "Ιστορία παντού",         text: "Κάστρα, γεφύρια, αρχοντικά" },
-  { icon: "food",   title: "Τοπικές γεύσεις",        text: "Ταβερνάκια δίπλα στο κύμα" },
+  { icon: "sea",
+    title: { el: "Θάλασσα δίπλα",         en: "The sea next door" },
+    text:  { el: "Άμμος, βότσαλο, καθαρά νερά", en: "Sand, pebbles, clear water" } },
+  { icon: "sun",
+    title: { el: "Ανατολή στο νερό",      en: "Sunrise over the water" },
+    text:  { el: "Ο ήλιος βγαίνει από τη θάλασσα", en: "The sun rises out of the sea" } },
+  { icon: "mount",
+    title: { el: "Βουνό και θάλασσα",     en: "Mountain and sea" },
+    text:  { el: "Κίσσαβος το πρωί, κύμα το απόγευμα", en: "Kissavos in the morning, the beach in the afternoon" } },
+  { icon: "family",
+    title: { el: "Ήσυχα για οικογένειες", en: "Quiet for families" },
+    text:  { el: "Ρηχά νερά, χωρίς φασαρία", en: "Shallow water, no crowds" } },
+  { icon: "column",
+    title: { el: "Ιστορία παντού",        en: "History everywhere" },
+    text:  { el: "Κάστρα, γεφύρια, αρχοντικά", en: "Castles, bridges, old mansions" } },
+  { icon: "food",
+    title: { el: "Τοπικές γεύσεις",       en: "Local flavours" },
+    text:  { el: "Ταβερνάκια δίπλα στο κύμα", en: "Tavernas by the waves" } },
 ];
 
 
-/* ---------- Μέρη για να δείτε (καρτέλες) ----------
-   map = τι θα ψάξει στο Google Maps */
+/* ---------- Μέρη για να δείτε ---------- */
 
 const PLACES = [
   {
-    tab: "Παραλίες",
+    tab: { el: "Παραλίες", en: "Beaches" },
     items: [
-      { name: "Αγιόκαμπος",       text: "Οργανωμένη, με beach bars και θαλάσσια σπορ.", map: "Agiokampos+Larisa" },
-      { name: "Βελίκα",           text: "Πιο ήσυχη, με καθαρά νερά.",                   map: "Velika+Larisa" },
-      { name: "Σωτηρίτσα",        text: "Ταβερνάκια δίπλα στο κύμα.",                   map: "Sotiritsa+Larisa" },
-      { name: "Ρακοπόταμος",      text: "Κρυφοί κόλποι, άγρια ομορφιά.",                map: "Rakopotamos+Larisa" },
-      { name: "Παλιά Μεταλλεία",  text: "Τιρκουάζ νερά, απόλυτη ηρεμία.",               map: "Palia+Metalleia+Larisa" },
-      { name: "Μύλος Γλυμένη",    text: "Η τελευταία παραλία της Λάρισας.",             map: "Mylos+Glymeni" },
-      { name: "Κουτσουπιά",       text: "Πράσινο και θάλασσα μαζί.",                    map: "Koutsoupia+Larisa" },
+      { map: "Agiokampos+Larisa",
+        name: { el: "Αγιόκαμπος", en: "Agiokampos" },
+        text: { el: "Οργανωμένη, με beach bars και θαλάσσια σπορ.", en: "Organised, with beach bars and water sports." } },
+      { map: "Velika+Larisa",
+        name: { el: "Βελίκα", en: "Velika" },
+        text: { el: "Πιο ήσυχη, με καθαρά νερά.", en: "Quieter, with clear water." } },
+      { map: "Sotiritsa+Larisa",
+        name: { el: "Σωτηρίτσα", en: "Sotiritsa" },
+        text: { el: "Ταβερνάκια δίπλα στο κύμα.", en: "Little tavernas right by the waves." } },
+      { map: "Rakopotamos+Larisa",
+        name: { el: "Ρακοπόταμος", en: "Rakopotamos" },
+        text: { el: "Κρυφοί κόλποι, άγρια ομορφιά.", en: "Hidden coves, wild beauty." } },
+      { map: "Palia+Metalleia+Larisa",
+        name: { el: "Παλιά Μεταλλεία", en: "Palia Metalleia" },
+        text: { el: "Τιρκουάζ νερά, απόλυτη ηρεμία.", en: "Turquoise water, total calm." } },
+      { map: "Mylos+Glymeni",
+        name: { el: "Μύλος Γλυμένη", en: "Mylos Glymeni" },
+        text: { el: "Η τελευταία παραλία της Λάρισας.", en: "The last beach of Larissa." } },
+      { map: "Koutsoupia+Larisa",
+        name: { el: "Κουτσουπιά", en: "Koutsoupia" },
+        text: { el: "Πράσινο και θάλασσα μαζί.", en: "Green hills meet the sea." } },
     ],
   },
   {
-    tab: "Αξιοθέατα",
+    tab: { el: "Αξιοθέατα", en: "Sights" },
     items: [
-      { name: "Κάστρο Σκήτης",    text: "Θέα πάνω από το λιμάνι και τα «σκαλοπάτια του Ξέρξη».", map: "Kastro+Skitis" },
-      { name: "Αρχαία Μελίβοια",  text: "Η πόλη του Φιλοκτήτη στον Όμηρο.",                       map: "Agiokampos+port" },
-      { name: "Τοξωτό γεφύρι",    text: "Πέτρινο γεφύρι, ιδανικό για φωτογραφίες.",               map: "Skiti+Larisa+bridge" },
-      { name: "Λίμνη Σκήτης",     text: "Βόλτα και χαλάρωση στη φύση.",                           map: "Skiti+Larisa" },
-      { name: "Κίσσαβος",         text: "Πεζοπορία, ρέματα και δροσιά.",                          map: "Kissavos" },
+      { map: "Kastro+Skitis",
+        name: { el: "Κάστρο Σκήτης", en: "Skiti Castle" },
+        text: { el: "Θέα πάνω από το λιμάνι και τα «σκαλοπάτια του Ξέρξη».", en: "Views over the harbour and the “Steps of Xerxes”." } },
+      { map: "Agiokampos+port",
+        name: { el: "Αρχαία Μελίβοια", en: "Ancient Meliboea" },
+        text: { el: "Η πόλη του Φιλοκτήτη στον Όμηρο.", en: "The city of Philoctetes in Homer." } },
+      { map: "Skiti+Larisa+bridge",
+        name: { el: "Τοξωτό γεφύρι", en: "Arched stone bridge" },
+        text: { el: "Πέτρινο γεφύρι, ιδανικό για φωτογραφίες.", en: "An old stone bridge, perfect for photos." } },
+      { map: "Skiti+Larisa",
+        name: { el: "Λίμνη Σκήτης", en: "Skiti Lake" },
+        text: { el: "Βόλτα και χαλάρωση στη φύση.", en: "A relaxing walk in nature." } },
+      { map: "Kissavos",
+        name: { el: "Κίσσαβος", en: "Mount Kissavos" },
+        text: { el: "Πεζοπορία, ρέματα και δροσιά.", en: "Hiking, streams and cool shade." } },
     ],
   },
   {
-    tab: "Χωριά",
+    tab: { el: "Χωριά", en: "Villages" },
     items: [
-      { name: "Αγιά",           text: "Πετρόστρωτα καλντερίμια στους πρόποδες.", map: "Agia+Larisa" },
-      { name: "Μεταξοχώρι",     text: "Γραφικό, με παλιά αρχοντικά.",             map: "Metaxochori" },
-      { name: "Σκλήθρο",        text: "Παραδοσιακό χωριό στο πράσινο.",           map: "Sklithro+Larisa" },
-      { name: "Κόκκινο Νερό",   text: "Πηγή με ιαματικά νερά.",                   map: "Kokkino+Nero+Larisa" },
-      { name: "Καρίτσα",        text: "Ήσυχη παραλία και ορεινή θέα.",            map: "Karitsa+Larisa" },
-      { name: "Αμπελάκια",      text: "Ιστορικός οικισμός στα Τέμπη.",            map: "Ampelakia+Larisa" },
+      { map: "Agia+Larisa",
+        name: { el: "Αγιά", en: "Agia" },
+        text: { el: "Πετρόστρωτα καλντερίμια στους πρόποδες.", en: "Cobbled lanes at the foot of the mountain." } },
+      { map: "Metaxochori",
+        name: { el: "Μεταξοχώρι", en: "Metaxochori" },
+        text: { el: "Γραφικό, με παλιά αρχοντικά.", en: "Picturesque, with old mansions." } },
+      { map: "Sklithro+Larisa",
+        name: { el: "Σκλήθρο", en: "Sklithro" },
+        text: { el: "Παραδοσιακό χωριό στο πράσινο.", en: "A traditional village in the green." } },
+      { map: "Kokkino+Nero+Larisa",
+        name: { el: "Κόκκινο Νερό", en: "Kokkino Nero" },
+        text: { el: "Πηγή με ιαματικά νερά.", en: "Known for its healing spring water." } },
+      { map: "Karitsa+Larisa",
+        name: { el: "Καρίτσα", en: "Karitsa" },
+        text: { el: "Ήσυχη παραλία και ορεινή θέα.", en: "A quiet beach and mountain views." } },
+      { map: "Ampelakia+Larisa",
+        name: { el: "Αμπελάκια", en: "Ampelakia" },
+        text: { el: "Ιστορικός οικισμός στα Τέμπη.", en: "A historic village in the Vale of Tempi." } },
     ],
   },
 ];
+
+
+/* ---------- Σταθερά κείμενα της σελίδας ----------
+   Κάθε στοιχείο με data-text="κλειδί" παίρνει το κείμενο από εδώ. */
+
+const TEXT = {
+  el: {
+    metaDescription: "Πέντε ανεξάρτητες σουίτες στον Αγιόκαμπο Λάρισας, δίπλα στη θάλασσα και στους πρόποδες του Κισσάβου.",
+    navBuilding: "Το κτήριο", navSuites: "Σουίτες", navArea: "Αγιόκαμπος", navContact: "Επικοινωνία",
+    book: "Κράτηση", bookOnline: "Κράτηση online",
+    heroText: "Πέντε ανεξάρτητες σουίτες στον Αγιόκαμπο Λάρισας, εκεί που ο Κίσσαβος συναντά το Αιγαίο.",
+    heroSuites: "Δείτε τις σουίτες",
+    buildingTitle: "Ένα σπίτι,<br>πέντε κλειδιά.",
+    buildingText: "Πέντε μπαλκόνια στην πρόσοψη, πέντε διαφορετικές σουίτες, η καθεμία με τον αριθμό της πόρτας της. Πατήστε ένα νούμερο για να μπείτε μέσα.",
+    chooseSuite: "Επιλέξτε σουίτα",
+    suite: "Σουίτα", otherSuite: "Άλλη σουίτα", backToBuilding: "↑ Κτήριο", of: "από",
+    openPhoto: "Άνοιγμα φωτογραφίας σε πλήρη οθόνη", prev: "Προηγούμενη", next: "Επόμενη",
+    zoom: "Μεγέθυνση", close: "Κλείσιμο",
+    lightboxHelp: "Διπλό πάτημα ή «+» για μεγέθυνση · σύρετε για την επόμενη",
+    amenitiesTitle: "Σε κάθε σουίτα",
+    amenitiesText: "Όλα όσα χρειάζεστε, χωρίς να φέρετε τίποτα μαζί σας.",
+    areaTitle: "Αγιόκαμπος",
+    areaText: "Ήσυχο παραθαλάσσιο χωριό του Δήμου Αγιάς. Πίσω του ο Κίσσαβος, μπροστά του μια αμμουδιά χιλιομέτρων. Εδώ βρισκόταν η αρχαία Μελίβοια του Ομήρου.",
+    fig1: "10,5 χλμ", fig1Text: "παραλία μαζί με Βελίκα και Σωτηρίτσα",
+    fig2: "~50 χλμ",  fig2Text: "από τη Λάρισα",
+    fig3: "1 μέρα",   fig3Text: "για βουνό και θάλασσα",
+    areaPhoto: "Η ανατολή από τη βεράντα της σουίτας 1",
+    whyHere: "Γιατί εδώ", explore: "Εξερευνήστε", onMap: "Στον χάρτη",
+    contactTitle: "Κρατήσεις<br>απευθείας από<br><em>εμάς.</em>",
+    phoneLabel: "Τηλέφωνο κρατήσεων", emailLabel: "Email", addressLabel: "Διεύθυνση",
+    address: "Επαρχιακή οδός Λάρισας–Αγιοκάμπου, Αγιόκαμπος Λάρισας", map: "Χάρτης",
+    brand: "5 Suites Αγιόκαμπος",
+    phone: "693 475 0590", license: "ΑΜΑ",
+  },
+  en: {
+    metaDescription: "Five independent suites in Agiokampos, Larissa, by the sea at the foot of Mount Kissavos.",
+    navBuilding: "The building", navSuites: "Suites", navArea: "Agiokampos", navContact: "Contact",
+    book: "Book", bookOnline: "Book online",
+    heroText: "Five independent suites in Agiokampos, Greece, where Mount Kissavos meets the Aegean Sea.",
+    heroSuites: "See the suites",
+    buildingTitle: "One house,<br>five keys.",
+    buildingText: "Five balconies on the façade, five different suites, each with the number on its door. Tap a number to step inside.",
+    chooseSuite: "Choose a suite",
+    suite: "Suite", otherSuite: "Other suites", backToBuilding: "↑ Building", of: "of",
+    openPhoto: "Open photo in full screen", prev: "Previous", next: "Next",
+    zoom: "Zoom", close: "Close",
+    lightboxHelp: "Double-tap or “+” to zoom · swipe for the next photo",
+    amenitiesTitle: "In every suite",
+    amenitiesText: "Everything you need, nothing to bring.",
+    areaTitle: "Agiokampos",
+    areaText: "A quiet seaside village in the municipality of Agia. Mount Kissavos rises behind it, a long sandy beach stretches in front. Homer's ancient Meliboea once stood here.",
+    fig1: "10.5 km", fig1Text: "of beach, together with Velika and Sotiritsa",
+    fig2: "~50 km",  fig2Text: "from Larissa",
+    fig3: "1 day",   fig3Text: "for both mountain and sea",
+    areaPhoto: "Sunrise from the veranda of Suite 1",
+    whyHere: "Why here", explore: "Explore", onMap: "On the map",
+    contactTitle: "Book<br>directly<br><em>with us.</em>",
+    phoneLabel: "Reservations", emailLabel: "Email", addressLabel: "Address",
+    address: "Larissa–Agiokampos road, Agiokampos, Larissa, Greece", map: "Map",
+    brand: "5 Suites Agiokampos",
+    phone: "+30 693 475 0590", license: "Reg. no.",
+  },
+};
 
 
 /* =========================================================
@@ -1734,16 +1947,18 @@ function icon(name) {
 /* =========================================================
    5 Suites Αγιόκαμπος — λειτουργία της σελίδας
    ---------------------------------------------------------
-   1. Μικρά βοηθητικά
-   2. Λογότυπο, πουλιά, σχέδιο κτηρίου
-   3. Σουίτες & γκαλερί
-   4. Πλήρης οθόνη με ζουμ (lightbox)
-   5. Παροχές & περιοχή
-   6. Πλοήγηση, εφέ εμφάνισης, κύλιση
+   1. Μικρά βοηθητικά & γλώσσα
+   2. Κουμπιά κράτησης
+   3. Λογότυπο, πουλιά, σχέδιο κτηρίου
+   4. Σουίτες & γκαλερί
+   5. Πλήρης οθόνη με ζουμ (lightbox)
+   6. Παροχές & περιοχή
+   7. Αλλαγή γλώσσας (ξαναγράφει όλα τα κείμενα)
+   8. Πλοήγηση, εφέ εμφάνισης, κύλιση
    ========================================================= */
 
 
-/* ---------- 1. Μικρά βοηθητικά ---------- */
+/* ---------- 1. Μικρά βοηθητικά & γλώσσα ---------- */
 
 const $  = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -1754,13 +1969,39 @@ const isPortrait = (photo) => photo.height > photo.width;
 
 const prefersLessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Γλώσσα: ό,τι διάλεξε ο επισκέπτης την προηγούμενη φορά,
+// αλλιώς ελληνικά για όσους έχουν ελληνικό browser και αγγλικά για τους υπόλοιπους.
+let lang = (() => {
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved === "el" || saved === "en") return saved;
+  } catch (e) { /* χωρίς αποθήκευση, δεν πειράζει */ }
+  return (navigator.language || "el").toLowerCase().startsWith("el") ? "el" : "en";
+})();
 
-/* ---------- 2. Λογότυπο, πουλιά, σχέδιο κτηρίου ---------- */
+/** Κείμενο της τρέχουσας γλώσσας από τον πίνακα TEXT. */
+const t = (key) => TEXT[lang][key];
 
-// Το λογότυπο μπαίνει σε όσα σημεία έχουν data-logo (μενού και αρχική)
+/** Τίτλος φωτογραφίας στην τρέχουσα γλώσσα. */
+const photoTitle = (photo) => (lang === "en" ? PHOTO_TITLES_EN[photo.title] || photo.title : photo.title);
+
+/** Όνομα χώρου (π.χ. «Μπάνιο» / «Bathroom»). */
+const roomName = (roomEl) => ROOMS.find((r) => r.el === roomEl)[lang];
+
+
+/* ---------- 2. Κουμπιά κράτησης ---------- */
+
+if (BOOKING_URL) {
+  $$(".js-book").forEach((a) => (a.href = BOOKING_URL));
+} else {
+  document.documentElement.classList.add("no-booking");
+}
+
+
+/* ---------- 3. Λογότυπο, πουλιά, σχέδιο κτηρίου ---------- */
+
 $$("[data-logo]").forEach((el) => (el.innerHTML = LOGO_SVG));
 
-// Τα πουλιά στον ουρανό της αρχικής
 $$(".bird").forEach((el) => {
   el.innerHTML = `<svg viewBox="0 0 14 6">${ICONS.bird}</svg>`;
 });
@@ -1771,16 +2012,24 @@ $("#buildingDrawing").innerHTML = BUILDING_SVG.replace(
   'viewBox="180 110 840 490"'
 );
 
-// Τα κουμπιά 1–5 δίπλα στο σχέδιο
-$("#suiteKeys").innerHTML = SUITE_POSITIONS.map((s) => `
-  <a href="#suite-${s.number}" data-suite="${s.number}" aria-label="Σουίτα ${s.number}">${s.number}</a>
-`).join("");
+function renderBuilding() {
+  $("#suiteKeys").innerHTML = SUITE_POSITIONS.map((s) => `
+    <a href="#suite-${s.number}" data-suite="${s.number}" aria-label="${t("suite")} ${s.number}">${s.number}</a>
+  `).join("");
 
-// Τα νούμερα πάνω στα μπαλκόνια
-$("#buildingDots").innerHTML = SUITE_POSITIONS.map((s) => `
-  <a class="building-dot" href="#suite-${s.number}" data-suite="${s.number}"
-     style="left:${s.x}%; top:${s.y}%" aria-label="Σουίτα ${s.number}">${s.number}</a>
-`).join("");
+  $("#buildingDots").innerHTML = SUITE_POSITIONS.map((s) => `
+    <a class="building-dot" href="#suite-${s.number}" data-suite="${s.number}"
+       style="left:${s.x}%; top:${s.y}%" aria-label="${t("suite")} ${s.number}">${s.number}</a>
+  `).join("");
+
+  $$("#suiteKeys a, #buildingDots a").forEach((el) => {
+    el.addEventListener("mouseenter", () => highlightSuite(el.dataset.suite));
+    el.addEventListener("focus",      () => highlightSuite(el.dataset.suite));
+    el.addEventListener("mouseleave", () => highlightSuite(null));
+  });
+
+  highlightSuite(null);
+}
 
 // Όταν περνάμε πάνω από ένα νούμερο, φωτίζεται και στα δύο σημεία
 function highlightSuite(number) {
@@ -1789,40 +2038,37 @@ function highlightSuite(number) {
   });
   const suite = SUITE_POSITIONS.find((s) => s.number == number);
   $("#suiteHint").textContent = suite
-    ? `Σουίτα ${suite.number} · ${suite.where}`
-    : "Επιλέξτε σουίτα";
+    ? `${t("suite")} ${suite.number} · ${suite.where[lang]}`
+    : t("chooseSuite");
 }
 
-$$("#suiteKeys a, #buildingDots a").forEach((el) => {
-  el.addEventListener("mouseenter", () => highlightSuite(el.dataset.suite));
-  el.addEventListener("focus",      () => highlightSuite(el.dataset.suite));
-  el.addEventListener("mouseleave", () => highlightSuite(null));
-});
 
+/* ---------- 4. Σουίτες & γκαλερί ---------- */
 
-/* ---------- 3. Σουίτες & γκαλερί ---------- */
+let galleries = [];
 
 function suiteTemplate(suite) {
   const position = SUITE_POSITIONS.find((p) => p.number === suite.number);
 
-  // Μόνο οι κατηγορίες χώρων που έχει αυτή η σουίτα, με σταθερή σειρά
+  // Μόνο οι χώροι που έχει αυτή η σουίτα, με σταθερή σειρά
+  const order = ROOMS.map((r) => r.el);
   const rooms = [...new Set(suite.photos.map((p) => roomOf(p.title)))]
-    .sort((a, b) => ROOM_ORDER.indexOf(a) - ROOM_ORDER.indexOf(b));
+    .sort((a, b) => order.indexOf(a) - order.indexOf(b));
 
   const roomButtons = rooms
-    .map((room) => `<button data-room="${room}">${room}</button>`)
+    .map((room) => `<button data-room="${room}">${roomName(room)}</button>`)
     .join("");
 
   const otherSuites = SUITES
     .map((s) => `<a href="#suite-${s.number}" class="${s.number === suite.number ? "is-active" : ""}"
-                    aria-label="Σουίτα ${s.number}">${s.number}</a>`)
+                    aria-label="${t("suite")} ${s.number}">${s.number}</a>`)
     .join("");
 
   const thumbnails = suite.photos
     .map((photo, i) => `
-      <button data-index="${i}" aria-label="${photo.title}">
+      <button data-index="${i}" aria-label="${photoTitle(photo)}">
         <img src="img/${photo.file}" alt="" loading="lazy" decoding="async">
-        <span>${photo.title}</span>
+        <span>${photoTitle(photo)}</span>
       </button>`)
     .join("");
 
@@ -1832,22 +2078,22 @@ function suiteTemplate(suite) {
 
         <div class="suite__info reveal">
           <span class="suite__number">${suite.number}</span>
-          <h2>Σουίτα ${suite.number}</h2>
-          <p class="suite__where">${position.where}</p>
-          <p class="suite__lead">${suite.description}</p>
+          <h2>${t("suite")} ${suite.number}</h2>
+          <p class="suite__where">${position.where[lang]}</p>
+          <p class="suite__lead">${suite.description[lang]}</p>
           <div class="room-chips">${roomButtons}</div>
-          <div class="suite-picker"><span>Άλλη σουίτα</span>${otherSuites}</div>
+          <div class="suite-picker"><span>${t("otherSuite")}</span>${otherSuites}</div>
         </div>
 
         <div class="reveal">
-          <div class="gallery" role="button" tabindex="0" aria-label="Άνοιγμα φωτογραφίας σε πλήρη οθόνη">
+          <div class="gallery" role="button" tabindex="0" aria-label="${t("openPhoto")}">
             <div class="gallery__panel"><small></small><b></b><em></em></div>
             <img class="gallery__image" alt="">
             <span class="gallery__caption"></span>
             <span class="gallery__count"></span>
             <span class="gallery__zoom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${ICONS.zoom}</svg></span>
-            <button class="gallery__arrow gallery__arrow--prev" aria-label="Προηγούμενη">&larr;</button>
-            <button class="gallery__arrow gallery__arrow--next" aria-label="Επόμενη">&rarr;</button>
+            <button class="gallery__arrow gallery__arrow--prev" aria-label="${t("prev")}">&larr;</button>
+            <button class="gallery__arrow gallery__arrow--next" aria-label="${t("next")}">&rarr;</button>
           </div>
           <div class="thumbs">${thumbnails}</div>
         </div>
@@ -1856,23 +2102,35 @@ function suiteTemplate(suite) {
     </section>`;
 }
 
-$("#suites").innerHTML = SUITES.map(suiteTemplate).join("");
+function renderSuites() {
+  // Κρατάμε ποια φωτογραφία έβλεπε κάθε σουίτα, για να μη χαθεί με την αλλαγή γλώσσας
+  const previous = galleries.map((g) => Math.max(g.current, 0));
 
-// Για κάθε σουίτα κρατάμε τα στοιχεία της γκαλερί και ποια φωτογραφία δείχνει
-const galleries = SUITES.map((suite) => {
-  const section = $(`#suite-${suite.number}`);
-  return {
-    suite,
-    section,
-    box:     section.querySelector(".gallery"),
-    image:   section.querySelector(".gallery__image"),
-    panel:   section.querySelector(".gallery__panel"),
-    caption: section.querySelector(".gallery__caption"),
-    count:   section.querySelector(".gallery__count"),
-    thumbs:  section.querySelector(".thumbs"),
-    current: -1,
-  };
-});
+  $("#suites").innerHTML = SUITES.map(suiteTemplate).join("");
+
+  galleries = SUITES.map((suite) => {
+    const section = $(`#suite-${suite.number}`);
+    return {
+      suite,
+      section,
+      box:     section.querySelector(".gallery"),
+      image:   section.querySelector(".gallery__image"),
+      panel:   section.querySelector(".gallery__panel"),
+      caption: section.querySelector(".gallery__caption"),
+      count:   section.querySelector(".gallery__count"),
+      thumbs:  section.querySelector(".thumbs"),
+      current: -1,
+    };
+  });
+
+  galleries.forEach((gallery, i) => {
+    setUpGallery(gallery);
+    showPhoto(gallery, previous[i] || 0);
+  });
+
+  // Οι νέες ενότητες εμφανίζονται κατευθείαν (χωρίς ξανά το εφέ εμφάνισης)
+  if (previous.length) $$("#suites .reveal").forEach((el) => el.classList.add("is-visible"));
+}
 
 /** Δείχνει τη φωτογραφία με αριθμό index σε μια γκαλερί. */
 function showPhoto(gallery, index, { force = false } = {}) {
@@ -1890,13 +2148,13 @@ function showPhoto(gallery, index, { force = false } = {}) {
   gallery.image.style.opacity = 0;
   setTimeout(() => {
     gallery.image.src = `img/${photo.file}`;
-    gallery.image.alt = photo.title;
+    gallery.image.alt = photoTitle(photo);
     layoutPortrait(gallery, photo, index);
     gallery.image.onload = () => (gallery.image.style.opacity = 1);
     if (gallery.image.complete) gallery.image.style.opacity = 1;
   }, firstTime ? 0 : 180);
 
-  gallery.caption.textContent = photo.title;
+  gallery.caption.textContent = photoTitle(photo);
   gallery.count.textContent = `${index + 1} / ${total}`;
 
   // Μικρογραφίες: σημαδεύουμε την τρέχουσα και τη φέρνουμε στο κέντρο
@@ -1924,15 +2182,13 @@ function layoutPortrait(gallery, photo, index) {
   const photoWidth = Math.min(box.height * photo.width / photo.height, box.width * 0.62);
   gallery.box.style.setProperty("--photo-width", `${photoWidth}px`);
 
-  gallery.panel.querySelector("small").textContent = roomOf(photo.title);
-  gallery.panel.querySelector("b").textContent = photo.title;
+  gallery.panel.querySelector("small").textContent = roomName(roomOf(photo.title));
+  gallery.panel.querySelector("b").textContent = photoTitle(photo);
   gallery.panel.querySelector("em").textContent =
-    `Σουίτα ${gallery.suite.number} · ${index + 1} από ${gallery.suite.photos.length}`;
+    `${t("suite")} ${gallery.suite.number} · ${index + 1} ${t("of")} ${gallery.suite.photos.length}`;
 }
 
-galleries.forEach((gallery) => {
-  showPhoto(gallery, 0);
-
+function setUpGallery(gallery) {
   const prev = gallery.section.querySelector(".gallery__arrow--prev");
   const next = gallery.section.querySelector(".gallery__arrow--next");
 
@@ -1981,10 +2237,10 @@ galleries.forEach((gallery) => {
   gallery.box.addEventListener("click", () => {
     if (!justSwiped) openLightbox(gallery);
   });
-});
+}
 
 
-/* ---------- 4. Πλήρης οθόνη με ζουμ (lightbox) ---------- */
+/* ---------- 5. Πλήρης οθόνη με ζουμ (lightbox) ---------- */
 
 const lightbox = {
   el:     $("#lightbox"),
@@ -2007,8 +2263,8 @@ function updateLightbox() {
   const g = lightbox.gallery;
   const photo = g.suite.photos[g.current];
   lightbox.image.src = `img/${photo.file}`;
-  lightbox.image.alt = photo.title;
-  $("#lightboxTitle").textContent = `Σουίτα ${g.suite.number} · ${photo.title}`;
+  lightbox.image.alt = photoTitle(photo);
+  $("#lightboxTitle").textContent = `${t("suite")} ${g.suite.number} · ${photoTitle(photo)}`;
   $("#lightboxCount").textContent = `${g.current + 1} / ${g.suite.photos.length}`;
   lightbox.zoom = 1;
   lightbox.x = lightbox.y = 0;
@@ -2143,32 +2399,36 @@ lightbox.view.addEventListener("pointercancel", (e) => {
 });
 
 
-/* ---------- 5. Παροχές & περιοχή ---------- */
+/* ---------- 6. Παροχές & περιοχή ---------- */
 
-$("#amenitiesGrid").innerHTML = AMENITIES.map((a) => `
-  <div class="reveal">${icon(a.icon)}<span>${a.label}</span></div>
-`).join("");
-
-$("#reasons").innerHTML = REASONS.map((r) => `
-  <div class="reveal">${icon(r.icon)}<b>${r.title}</b><span>${r.text}</span></div>
-`).join("");
-
-// Καρτέλες: Παραλίες / Αξιοθέατα / Χωριά
 const placeCards = $("#placeCards");
 let activeTab = 0;
 
+function renderAmenitiesAndArea() {
+  $("#amenitiesGrid").innerHTML = AMENITIES.map((a) => `
+    <div class="reveal">${icon(a.icon)}<span>${a[lang]}</span></div>
+  `).join("");
+
+  $("#reasons").innerHTML = REASONS.map((r) => `
+    <div class="reveal">${icon(r.icon)}<b>${r.title[lang]}</b><span>${r.text[lang]}</span></div>
+  `).join("");
+
+  renderPlaces();
+}
+
+// Καρτέλες: Παραλίες / Αξιοθέατα / Χωριά
 function renderPlaces() {
   $("#placeTabs").innerHTML = PLACES.map((group, i) => `
     <button role="tab" aria-selected="${i === activeTab}" class="${i === activeTab ? "is-active" : ""}" data-tab="${i}">
-      ${group.tab}<small>${group.items.length}</small>
+      ${group.tab[lang]}<small>${group.items.length}</small>
     </button>
   `).join("");
 
   placeCards.innerHTML = PLACES[activeTab].items.map((place) => `
     <article class="place-card">
-      <h4>${place.name}</h4>
-      <p>${place.text}</p>
-      <a href="${mapsLink(place.map)}">${icon("pin")}Στον χάρτη</a>
+      <h4>${place.name[lang]}</h4>
+      <p>${place.text[lang]}</p>
+      <a href="${mapsLink(place.map)}" target="_blank" rel="noopener">${icon("pin")}${t("onMap")}</a>
     </article>
   `).join("");
 
@@ -2181,7 +2441,6 @@ function renderPlaces() {
     });
   });
 }
-renderPlaces();
 
 const cardStep = () => (placeCards.firstElementChild?.offsetWidth || 260) + 14;
 const scrollCards = (direction) => placeCards.scrollBy({ left: direction * cardStep(), behavior: "smooth" });
@@ -2194,13 +2453,55 @@ placeCards.addEventListener("keydown", (e) => {
 });
 
 
-/* ---------- 6. Πλοήγηση, εφέ εμφάνισης, κύλιση ---------- */
+/* ---------- 7. Αλλαγή γλώσσας ---------- */
 
-// Μπάρα σουιτών (κάτω στη μέση)
-$("#suiteBar").innerHTML =
-  `<span class="suite-bar__label">Σουίτα</span>` +
-  SUITES.map((s) => `<a href="#suite-${s.number}" data-suite="${s.number}" aria-label="Σουίτα ${s.number}">${s.number}</a>`).join("") +
-  `<a class="suite-bar__up" href="#building" aria-label="Πίσω στο κτήριο">↑ Κτήριο</a>`;
+function renderSuiteBar() {
+  $("#suiteBar").innerHTML =
+    `<span class="suite-bar__label">${t("suite")}</span>` +
+    SUITES.map((s) => `<a href="#suite-${s.number}" data-suite="${s.number}" aria-label="${t("suite")} ${s.number}">${s.number}</a>`).join("") +
+    `<a class="suite-bar__up" href="#building">${t("backToBuilding")}</a>`;
+}
+
+/** Γράφει όλα τα κείμενα της σελίδας στη γλώσσα που διαλέξαμε. */
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.title = lang === "el" ? "5 Suites Αγιόκαμπος" : "5 Suites Agiokampos";
+
+  $$("[data-text]").forEach((el) => (el.textContent = t(el.dataset.text)));
+  $$("[data-html]").forEach((el) => (el.innerHTML = t(el.dataset.html)));
+  $$("[data-text-content]").forEach((el) => el.setAttribute("content", t(el.dataset.textContent)));
+
+  $("#areaPhoto").alt = t("areaPhoto");
+  $("#lightboxZoom").setAttribute("aria-label", t("zoom"));
+  $("#lightboxClose").setAttribute("aria-label", t("close"));
+  $("#lightboxPrev").setAttribute("aria-label", t("prev"));
+  $("#lightboxNext").setAttribute("aria-label", t("next"));
+
+  $$(".lang-switch button").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.lang === lang);
+    btn.setAttribute("aria-pressed", btn.dataset.lang === lang);
+  });
+
+  renderBuilding();
+  renderSuites();
+  renderAmenitiesAndArea();
+  renderSuiteBar();
+  observeReveals();
+  if (lightbox.el.classList.contains("is-open")) updateLightbox();
+}
+
+$$(".lang-switch button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.lang === lang) return;
+    lang = btn.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch (e) { /* τίποτα */ }
+    applyLanguage();
+    onScroll();
+  });
+});
+
+
+/* ---------- 8. Πλοήγηση, εφέ εμφάνισης, κύλιση ---------- */
 
 // Ομαλή κύλιση σε όλους τους εσωτερικούς συνδέσμους (#...)
 function scrollToSection(id) {
@@ -2228,7 +2529,9 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-$$(".reveal").forEach((el) => revealObserver.observe(el));
+function observeReveals() {
+  $$(".reveal:not(.is-visible)").forEach((el) => revealObserver.observe(el));
+}
 
 // Ό,τι αλλάζει με την κύλιση
 const nav = $("#nav");
@@ -2264,7 +2567,7 @@ function onScroll() {
     a.classList.toggle("is-active", Number(a.dataset.suite) === currentSuite);
   });
 
-  // Η φωτογραφία της περιοχής κινείται ελαφρά μέσα στο πλαίσιο της
+  // Η φωτογραφία της περιοχής κινείται ελαφρά μέσα στο πλαίσιό της
   if (!prefersLessMotion) {
     const r = areaPhoto.parentElement.getBoundingClientRect();
     if (r.bottom > 0 && r.top < screen) {
@@ -2291,6 +2594,10 @@ addEventListener("resize", () => {
   galleries.forEach((g) => showPhoto(g, g.current, { force: true }));
 });
 
+
+/* ---------- Ξεκίνημα ---------- */
+
+applyLanguage();
 onScroll();
 
 // Αν η σελίδα ανοίξει με #suite-3 κ.λπ., πάμε κατευθείαν εκεί
@@ -2299,6 +2606,6 @@ if (location.hash.length > 1) {
 }
 addEventListener("hashchange", () => scrollToSection(location.hash.slice(1)));
 
-</script>
+  </script>
 </body>
 </html>
